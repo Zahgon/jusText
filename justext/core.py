@@ -152,51 +152,19 @@ class ParagraphMaker(ContentHandler):
         self._start_new_pragraph()
 
     def _start_new_pragraph(self):
-        if self.paragraph and self.paragraph.contains_text():
-            self.paragraphs.append(self.paragraph)
-
-        self.paragraph = Paragraph(self.path)
+        pass
 
     def startElementNS(self, name, qname, attrs):
-        name = name[1]
-        self.path.append(name)
-
-        if name in PARAGRAPH_TAGS or (name == "br" and self.br):
-            if name == "br":
-                # the <br><br> is a paragraph separator and should
-                # not be included in the number of tags within the
-                # paragraph
-                self.paragraph.tags_count -= 1
-            self._start_new_pragraph()
-        else:
-            self.br = bool(name == "br")
-            if self.br:
-                self.paragraph.append_text(' ')
-            elif name == 'a':
-                self.link = True
-            self.paragraph.tags_count += 1
+        pass
 
     def endElementNS(self, name, qname):
-        name = name[1]
-        self.path.pop()
-
-        if name in PARAGRAPH_TAGS:
-            self._start_new_pragraph()
-        if name == 'a':
-            self.link = False
+        pass
 
     def endDocument(self):
-        self._start_new_pragraph()
+        pass
 
     def characters(self, content):
-        if is_blank(content):
-            return
-
-        text = self.paragraph.append_text(content)
-
-        if self.link:
-            self.paragraph.chars_count_in_links += len(text)
-        self.br = False
+        pass
 
 
 class PathInfo(object):
@@ -206,11 +174,11 @@ class PathInfo(object):
 
     @property
     def dom(self):
-        return ".".join(e[0] for e in self._elements)
+        pass
 
     @property
     def xpath(self):
-        return "/" + "/".join("%s[%d]" % e[:2] for e in self._elements)
+        pass
 
     def append(self, tag_name):
         children = self._get_children()
@@ -229,8 +197,7 @@ class PathInfo(object):
         return self._elements[-1][2]
 
     def pop(self):
-        self._elements.pop()
-        return self
+        pass
 
 
 @lru_cache(maxsize=128)  # 100 stoplists

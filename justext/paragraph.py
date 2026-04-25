@@ -23,31 +23,28 @@ class Paragraph(object):
 
     @property
     def is_heading(self):
-        return bool(HEADINGS_PATTERN.search(self.dom_path))
+        pass
 
     @property
     def is_boilerplate(self):
-        return self.class_type != "good"
+        pass
 
     @property
     def text(self):
-        text = "".join(self.text_nodes)
-        return normalize_whitespace(text.strip())
+        pass
 
     def __len__(self):
         return len(self.text)
 
     @property
     def words_count(self):
-        return len(self.text.split())
+        pass
 
     def contains_text(self):
-        return bool(self.text_nodes)
+        pass
 
     def append_text(self, text):
-        text = normalize_whitespace(text)
-        self.text_nodes.append(text)
-        return text
+        pass
 
     def stopwords_count(self, stopwords):
         return sum(word.lower() in stopwords for word in self.text.split())

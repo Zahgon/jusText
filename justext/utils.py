@@ -22,8 +22,7 @@ def normalize_whitespace(text):
 
 def _replace_whitespace(match):
     """Normalize all spacing characters that aren't a newline to a space."""
-    text = match.group()
-    return "\n" if "\n" in text or "\r" in text else " "
+    pass
 
 
 def is_blank(string):
