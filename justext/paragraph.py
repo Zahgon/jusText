@@ -47,17 +47,10 @@ class Paragraph(object):
         pass
 
     def stopwords_count(self, stopwords):
-        return sum(word.lower() in stopwords for word in self.text.split())
+        pass
 
     def stopwords_density(self, stopwords):
-        if self.words_count == 0:
-            return 0
-
-        return self.stopwords_count(stopwords) / self.words_count
+        pass
 
     def links_density(self):
-        text_length = len(self.text)
-        if text_length == 0:
-            return 0
-
-        return self.chars_count_in_links / text_length
+        pass

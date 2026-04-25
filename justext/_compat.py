@@ -33,10 +33,7 @@ except ImportError:
 
 	@contextmanager
 	def ignored(*exceptions):
-		try:
-			yield
-		except tuple(exceptions):
-			pass
+		pass
 
 
 # note that cgi is depecrated and removed since 3.8
